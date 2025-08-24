@@ -1,0 +1,344 @@
+# 22 AGOSTO PM
+
+💬 Aspectos generales
+
+Inicio con saludos entre los participantes, resaltando que el grupo es para apoyarse mutuamente y trabajar en equipo con buena moral.
+
+Varios preguntaron por grabaciones y repositorios de las clases; se compartieron enlaces de YouTube y GitHub sobre programación reactiva y arquitectura hexagonal.
+
+🗄️ Base de datos
+
+Se aclaró que deben usarse MySQL y DynamoDB (según diagramas de diseño).
+
+En algunos comentarios se mencionó también Postgres (con R2DBC), H2 para pruebas, y que Dynamo se usa para reportes.
+
+Se compartieron ejemplos de docker-compose para levantar DBs.
+
+⚙️ Herramientas y frameworks
+
+Confirmado: los proyectos se trabajan con Gradle, no Maven.
+
+Uso recomendado del plugin Scaffold Clean Architecture de Bancolombia, que facilita implementar arquitectura hexagonal/limpia.
+
+Versiones:
+
+Java 17 (aunque Scaffold también soporta 21 con el flag --javaVersion).
+
+Gradle 8.14.3 es la que usa el wrapper del scaffold (aunque algunos instalaron la 9).
+
+Recomendaciones:
+
+Usar IntelliJ (aunque algunos quieren correrlo en VS Code con configuraciones adicionales).
+
+Se mencionó SonarQube para mejorar la calidad del código.
+
+Se sugirió usar dev containers o GitHub Codespaces para evitar problemas con versiones locales.
+
+🏗️ Arquitectura y microservicios
+
+Se aclaró que el backend debe estar basado en arquitectura hexagonal.
+
+Debate sobre si usar scaffold es obligatorio: no lo es, pero es lo más práctico.
+
+Preguntas sobre AUTENTICACIÓN vs USUARIO:
+
+Algunos piensan que son dos microservicios, otros que se unifican.
+
+Al final, se entendió que en la prueba ambos (registro y login con JWT) estarán en el mismo microservicio de autenticación.
+
+Pregunta sobre monorepo o repos separados: el enunciado dice que cada microservicio debe estar en un repositorio diferente y cada HU en una rama personal.
+
+Entry points: deben generarse con WebFlux (--type=reactive y luego --type webflux).
+
+✅ Historias de usuario y requisitos
+
+HU1: Registro de usuario.
+
+Debate sobre campos: algunos no están consistentes (ej. documento en HU2 pero no en HU1, dirección en HU1 pero no en diagrama).
+
+Se sugirió modificar HU1 para incluir documento de identidad y mantener coherencia.
+
+HU2: Solicitud.
+
+HU3: Autenticación con JWT.
+
+Roles: se discutió si incluirlos en HU1.
+
+Sesiones de seguimiento: el 25, 27 y 28 deben mostrar avances (pueden ser parciales).
+
+🛠️ Validaciones
+
+Se diferenció entre:
+
+Validaciones de entrada/datos (ej. email válido, salario en rango) → en DTOs con Jakarta Validation.
+
+Validaciones de negocio (ej. mayor de 18 años, unicidad del correo, montos permitidos) → en el dominio o casos de uso.
+
+Debate sobre si duplicar validaciones en DTO y dominio:
+
+Algunos dicen que basta con dominio, otros que debe estar en ambos para cubrir diferentes flujos.
+
+🌍 Otros temas
+
+Debate sobre usar nombres en inglés o español en las clases/modelos:
+
+Por buenas prácticas, lo ideal es inglés.
+
+Pero algunos aclaran que si la empresa definió los modelos en español, deberían respetarse salvo autorización.
+
+Al final, confirmaron que sí es posible traducir y adaptar los modelos a inglés.
+
+Preguntas sobre si es obligatorio usar Lombok → no, es opcional, aunque scaffold lo incluye por defecto.
+
+Preguntas sobre la versión de Spring: se asume 3.x, aunque algunos mencionaron 2.5.
+
+📌 En conclusión:
+El grupo resolvió dudas sobre herramientas (Gradle, Scaffold, WebFlux, Java 17/21, DBs), la arquitectura hexagonal, la definición de microservicios (usuarios/autenticación), la gestión de repositorios, y sobre validaciones y requisitos inconsistentes entre HU1 y HU2. Además, se compartieron repositorios, grabaciones y consejos prácticos para configuración de entornos y buenas prácticas (uso de inglés, SonarQube, dev containers).
+
+# 23 AGOSTO AM
+
+🗄️ Bases de datos
+
+El diagrama de arquitectura muestra MySQL para autenticación, pero se discutió que también se puede usar Postgres o incluso MariaDB, siempre que sea con R2DBC para soporte reactivo.
+
+Algunos compartieron ejemplos de configuración de MariaDB y Postgres con el Scaffold de Bancolombia.
+
+Se compartieron repos y plantillas para levantar servicios locales (AWS, Redis, RabbitMQ) con Docker/Localstack.
+
+🏗️ Microservicios y repositorios
+
+Confirmado: cada microservicio debe ir en un repositorio diferente.
+
+Autenticación → HU1 (registro de usuario).
+
+Solicitudes → HU2 (préstamo).
+
+Reportes → vendrá después.
+
+Cada Historia de Usuario (HU) debe estar en su propia rama dentro del repo correspondiente.
+
+Aclararon que HU1 y HU2 no van en el mismo proyecto, sino en microservicios distintos.
+
+⚙️ Herramientas y configuraciones
+
+Un compañero compartió un template en GitHub ya preparado con Scaffold + WebFlux + Swagger para facilitar el inicio.
+
+Se habló sobre cómo incluir dependencias en build.gradle (ej. springdoc-openapi-starter-webflux-ui para documentación).
+
+Dudas sobre cómo documentar APIs con RouterFunctions en lugar de controladores imperativos.
+
+📌 Historias de usuario y requisitos
+
+HU1 (registro de usuario): criterios piden fecha_nacimiento y dirección, pero esos campos no aparecen en el diagrama de la BD → se recomendó incluirlos para cumplir requisitos.
+
+HU2 (solicitud): se mencionó que aparecen tablas de estados y tipos de préstamo, pero no están definidos los valores → se preguntó si cada uno debe definirlos.
+
+Roles: todavía no es obligatorio implementarlos en la primera entrega.
+
+👨‍💻 Organización del trabajo
+
+Varios compañeros aún no habían empezado y propusieron hacer reuniones en salas de voz (ej. sala 2, sala 13, sala 1).
+
+Algunos canales de voz estaban más adelantados y otros los usaban para resolver dudas desde cero.
+
+Se acordó que lo ideal es que cada microservicio se trabaje como proyecto separado en el IDE, usando la estructura de clean architecture con Scaffold.
+
+🔧 Problemas y dudas comunes
+
+Configuración de dependencias en Gradle para los drivers de BD (Postgres, MySQL, MariaDB).
+
+Problemas de acceso a la plataforma de Academia Pragma:
+
+Algunos no veían el curso ni las HU.
+
+Se compartieron enlaces directos a la ruta del curso y a los contenidos (academiapragma.com).
+
+Preguntas sobre directriz del idioma del código (no quedó resuelto en esta parte de la conversación).
+
+Dudas con Lombok (Slf4j): algunos problemas al usarlo en la capa de dominio.
+
+📚 Sesiones y acompañamiento
+
+Se mencionó que además de las sesiones técnicas, hay sesiones de habilidades blandas y sesiones de acompañamiento técnico.
+
+Preguntaron si habrá más sesiones de conocimiento (no se confirmó en este bloque).
+
+📌 En conclusión:
+Durante la mañana del 23 de agosto, la conversación giró en torno a la definición de microservicios y repositorios, la configuración de bases de datos y dependencias, las inconsistencias entre diagramas y criterios de HU, y la organización de equipos en salas de voz para avanzar juntos. También surgieron dudas técnicas (Swagger con RouterFunctions, Lombok en dominio) y problemas de acceso a la plataforma de Academia Pragma.
+
+# 23 AGOSTO PM
+
+🏗️ Validaciones en WebFlux (RouterFunction)
+
+Varios compañeros tuvieron problemas para usar anotaciones como @NotNull o @NotEmpty en endpoints funcionales con RouterFunctions.
+
+Conclusión: estas validaciones no se aplican automáticamente, se deben implementar manualmente usando un Validator personalizado y registrándolo en el Router.
+
+Se compartieron enlaces de referencia (Baeldung, documentación oficial de Spring).
+
+📌 Historias de Usuario (HU) y Modelado
+
+Inconsistencias detectadas:
+
+HU1 pide campos como fecha_nacimiento y direccion, que no aparecen en el diagrama de BD.
+
+No hay claridad sobre rol y numero de documento:
+
+Algunos descartaron el rol por no estar en HU1.
+
+Se concluyó que inicialmente todos los usuarios serán solicitantes.
+
+En Solicitudes, se discutió si la relación será por idUsuario o numeroDocumento (este último debe ser único).
+
+Aclaración: HU1 solo pide el Create de usuario, no un CRUD completo. La autenticación se trabajará en HU3.
+
+🗄️ Base de datos
+
+En los diseños oficiales aparece MySQL para Autenticación y Solicitudes.
+
+Sin embargo, varios recomendaron PostgreSQL porque:
+
+Es el que usa el Scaffold de Bancolombia con soporte oficial para R2DBC.
+
+MySQL no tiene un driver oficial para R2DBC (aunque existe un alternativo).
+
+Algunos están probando también con MariaDB.
+
+Nota: al final se mencionó que un tutor sugirió usar Postgres en lugar de MySQL por temas de asincronía y soporte.
+
+⚙️ Scaffold y configuración del proyecto
+
+Recomendación unánime: usar el plugin Scaffold Clean Architecture de Bancolombia para generar los proyectos.
+
+Pasos típicos mencionados:
+
+gradle generateModel --name=User
+
+gradle generateUseCase --name=User
+
+gradle generateDrivenAdapter --type=r2dbc
+
+gradle generateEntryPoint --type=webflux
+
+Se aclaró que para HU1 se debe usar R2DBC y no JPA.
+
+Algunos tuvieron problemas con Gradle → se recordó que debe estar instalado y agregado a las variables de entorno.
+
+🔄 Manejo de transacciones
+
+Debate amplio sobre cómo implementar transacciones en arquitectura limpia + WebFlux + R2DBC:
+
+@Transactional es bloqueante y no funciona con R2DBC.
+
+Alternativa: usar TransactionalOperator para transacciones reactivas.
+
+Propuesta: crear un TransactionGateway en el dominio e implementarlo en infraestructura para no romper la arquitectura.
+
+Algunos dijeron que, en HU1 (solo guardar usuario), probablemente no se requiere transacción.
+
+✅ Validaciones de negocio
+
+Se discutió la validación de email único:
+
+En BD: la columna email debe ser única.
+
+En el dominio: validar antes de registrar, usando UserRepository.existsByEmail(...).
+
+Debate sobre si se valida en DTO con Jakarta Validation o en el dominio:
+
+Varios optaron por validaciones de datos en DTO y las de negocio en el dominio.
+
+📚 Documentación y Swagger
+
+Problemas al integrar Swagger con RouterFunctions (más fácil con RestController).
+
+Se compartieron guías para documentar APIs funcionales en WebFlux.
+
+Algunos mencionaron API First como buena práctica para contratos de endpoints.
+
+📝 Logs
+
+Se recomendó incluir logs de traza con Logback (logback-spring.xml) en la capa de infraestructura.
+
+Dudas sobre incluir logs en el dominio: se consideró incorrecto por romper la independencia del dominio.
+
+🤝 Organización del trabajo
+
+Muchos compañeros están iniciando apenas HU1 → se crearon grupos de apoyo en salas de voz (ej. sala 7, sala 19).
+
+Se sugirió mantener orden en el canal usando hilos para cada tema.
+
+Algunos aún tienen problemas de acceso a la plataforma de Pragma, se recomendó escribir a admonpowerup@pragma.com.co
+.
+
+📌 En resumen:
+La conversación de la tarde giró en torno a validaciones en WebFlux, inconsistencias en los criterios vs diagramas, la base de datos (MySQL vs PostgreSQL), el uso obligatorio de R2DBC, cómo manejar transacciones reactivas sin romper la arquitectura hexagonal, y las buenas prácticas para validaciones, logs y documentación. También se destacó el uso del Scaffold de Bancolombia como punto de partida y la importancia de organizarse en equipos y mantener coherencia en las implementaciones.
+
+# 24 AGOSTO AM
+
+🐞 Problemas técnicos y errores comunes
+
+Varios compañeros tuvieron errores al correr el proyecto con el Scaffold de Bancolombia.
+
+El error más recurrente fue incluir dependencias indebidas en el use case (ej. spring-tx).
+
+Solución: en el build.gradle del use case solo debe depender del model, sin librerías de infraestructura.
+
+Se recomendó hacer clean y run para resolver problemas de caché.
+
+Otros reportaron que la aplicación arrancaba, pero las peticiones no ejecutaban nada → en varios casos se debía a la falta de un mapper o configuración incompleta en los handlers.
+
+🗄️ Base de datos y configuración
+
+Se discutió que en WebFlux con R2DBC no se crean tablas automáticamente como en JPA, por lo que se deben definir scripts SQL manualmente o usar herramientas como Flyway.
+
+Ejemplo compartido: esquema para el micro de Solicitudes y scripts para Autenticación (Usuario y Rol).
+
+Dependencias: se mencionó usar las oficiales de Spring R2DBC (para MySQL o Postgres).
+
+Varios confirmaron que la conexión funciona configurando el application.yaml correctamente y teniendo la DB corriendo.
+
+🧩 Arquitectura y buenas prácticas
+
+Recordatorio: en Clean Architecture el dominio y use case no deben tener dependencias de infraestructura.
+
+Validaciones:
+
+Se pueden implementar en el use case con lógica propia.
+
+Para DTOs, se mencionó el uso de Jakarta Validation (@NotNull, @Valid), aunque funciona mejor con RestController que con RouterFunction.
+
+En ServerRequest (RouterFunctions) toca implementar validadores manuales.
+
+Logs:
+
+Debate sobre en qué capa incluirlos → la mayoría los está ubicando en infraestructura o handlers, no en dominio.
+
+Preguntaron cómo aplicar logs de traza siguiendo buenas prácticas.
+
+🧪 Testing
+
+Preguntas sobre si deben hacer tests de integración para HU1 y HU2.
+
+Algunos mencionaron el uso de Mockito para testear los casos de uso.
+
+🔑 HU1 y HU2
+
+Scripts compartidos para el microservicio de Autenticación (HU1):
+
+Entidades Usuario y Rol con sus relaciones y restricciones.
+
+email y documento_identidad deben ser únicos.
+
+HU2 (Solicitudes): se compartió un init_schema.sql como base.
+
+Pregunta: ¿hay que hacer tests de integración además de los unitarios? (no se llegó a un consenso).
+
+📚 Recursos compartidos
+
+Guía oficial de Spring: Accessing data with R2DBC.
+
+Repositorio base del profesor: java_reactivo → usado como ejemplo de referencia para WebFlux + Clean Architecture.
+
+📌 En conclusión:
+La mañana del 24 de agosto estuvo centrada en resolver errores al correr proyectos generados con Scaffold, asegurar la correcta configuración de dependencias, crear scripts SQL manuales para las BD, y discutir sobre validaciones, logs y tests. Además, se compartieron scripts de tablas para HU1 y HU2 y recursos oficiales para implementar R2DBC con WebFlux.
