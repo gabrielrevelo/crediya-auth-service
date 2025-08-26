@@ -15,14 +15,14 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class UserDataRepositoryAdapterTest {
+class UserRowRepositoryAdapterTest {
     // TODO: change four you own tests
 
     @InjectMocks
-    UserDataRepositoryAdapter repositoryAdapter;
+    UserRowRepositoryAdapter repositoryAdapter;
 
     @Mock
-    UserDataRepository repository;
+    UserRowRepository repository;
 
     @Mock
     ObjectMapper mapper;

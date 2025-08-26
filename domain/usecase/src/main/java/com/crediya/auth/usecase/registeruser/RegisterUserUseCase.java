@@ -12,24 +12,15 @@ public class RegisterUserUseCase {
     private final UserRepository userRepository;
 
     public Mono<User> execute(User user) {
-        return checkEmailUniqueness(user.getEmail())
-                .then(checkBusinessRules(user))
-                .then(userRepository.save(user));
-    }
-
-    private Mono<Void> checkEmailUniqueness(String email) {
-    return userRepository.existsByEmail(email)
-        .filter(exists -> !exists)
-        .switchIfEmpty(Mono.error(new BusinessException(
-            "Email is already registered", "EMAIL_ALREADY_EXISTS")))
-        .then();
-    }
-
-    private Mono<Void> checkBusinessRules(User user) {
-        return Mono.fromRunnable(() -> {
-            if (user.getBaseSalary() > 15000000) {
-                throw new BusinessException("Salary exceeds the maximum allowed limit", "SALARY_LIMIT_EXCEEDED");
-            }
-        });
+        return userRepository.existsByEmail(user.getEmail())
+                .flatMap(exists -> {
+                    if (exists) {
+                        return Mono.error(new BusinessException("Email is already registered", "EMAIL_ALREADY_EXISTS"));
+                    }
+                    if (user.getBaseSalary() > 15000000) {
+                        return Mono.error(new BusinessException("Salary exceeds the maximum allowed limit", "SALARY_LIMIT_EXCEEDED"));
+                    }
+                    return userRepository.save(user);
+                });
     }
 }
