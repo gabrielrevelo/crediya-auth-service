@@ -18,17 +18,17 @@ public class RegisterUserUseCase {
     }
 
     private Mono<Void> checkEmailUniqueness(String email) {
-        return userRepository.existsByEmail(email)
-                .filter(exists -> !exists)
-                .switchIfEmpty(Mono.error(new BusinessException(
-                        "El correo electrónico ya está registrado", "EMAIL_ALREADY_EXISTS")))
-                .then();
+    return userRepository.existsByEmail(email)
+        .filter(exists -> !exists)
+        .switchIfEmpty(Mono.error(new BusinessException(
+            "Email is already registered", "EMAIL_ALREADY_EXISTS")))
+        .then();
     }
 
     private Mono<Void> checkBusinessRules(User user) {
         return Mono.fromRunnable(() -> {
             if (user.getBaseSalary() > 15000000) {
-                throw new BusinessException("El salario excede el límite máximo permitido", "SALARY_LIMIT_EXCEEDED");
+                throw new BusinessException("Salary exceeds the maximum allowed limit", "SALARY_LIMIT_EXCEEDED");
             }
         });
     }

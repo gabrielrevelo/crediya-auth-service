@@ -1,9 +1,8 @@
 package com.crediya.auth.api;
 
+import com.crediya.auth.api.dto.ApiResponse;
 import com.crediya.auth.api.dto.RegisterUserRequestDTO;
 import com.crediya.auth.api.dto.UserResponseDTO;
-import com.crediya.auth.model.common.exception.BusinessException;
-import com.crediya.auth.model.common.exception.ValidationException;
 import com.crediya.auth.model.user.User;
 import com.crediya.auth.usecase.registeruser.RegisterUserUseCase;
 import lombok.RequiredArgsConstructor;
@@ -27,12 +26,15 @@ public class Handler {
         return request.bodyToMono(RegisterUserRequestDTO.class)
                 .doOnNext(req -> log.info("Processing registration for email: {}", req.getEmail()))
                 .map(this::toUser)
+                .doOnNext(user -> log.debug("User mapped from request: {}", user))
                 .flatMap(registerUserUseCase::execute)
+                .doOnNext(savedUser -> log.info("User registered successfully with ID: {}", savedUser.getId()))
                 .map(this::toResponse)
+                .map(userResponse -> ApiResponse.success("User registered successfully", userResponse))
+                .doOnNext(response -> log.debug("Response created for user registration"))
                 .flatMap(response -> ServerResponse.status(HttpStatus.CREATED)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .bodyValue(response))
-                .onErrorResume(this::handleError);
+                        .bodyValue(response));
     }
 
     private User toUser(RegisterUserRequestDTO request) {
@@ -59,25 +61,4 @@ public class Handler {
                 .baseSalary(user.getBaseSalary())
                 .build();
     }
-
-    private Mono<ServerResponse> handleError(Throwable error) {
-        log.error("Error in user registration: {}", error.getMessage(), error);
-
-        if (error instanceof ValidationException validationError) {
-            return ServerResponse.status(HttpStatus.BAD_REQUEST)
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .bodyValue("Error de validación: " + validationError.getMessage());
-        }
-
-        if (error instanceof BusinessException businessError) {
-            return ServerResponse.status(HttpStatus.CONFLICT)
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .bodyValue("Error de negocio: " + businessError.getMessage());
-        }
-
-        return ServerResponse.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .contentType(MediaType.APPLICATION_JSON)
-                .bodyValue("Error interno del servidor");
-    }
-
 }

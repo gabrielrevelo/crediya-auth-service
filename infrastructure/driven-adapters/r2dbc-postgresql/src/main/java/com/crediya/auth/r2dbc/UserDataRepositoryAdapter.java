@@ -21,13 +21,21 @@ public class UserDataRepositoryAdapter
     public Mono<User> save(User user) {
         log.info("Saving user to database: {}", user);
         return super.save(user)
-                .doOnSuccess(savedUser -> log.info("User saved successfully: {}", savedUser));
+                .doOnSuccess(savedUser -> log.info("User saved successfully: {}", savedUser))
+                .doOnError(error -> log.error("Error saving user to database: {}", error.getMessage(), error))
+                .onErrorMap(error -> {
+                    log.error("Database save operation failed for user: {}", user.getEmail(), error);
+                    return new RuntimeException("Database operation failed", error);
+                });
     }
 
     @Override
     public Mono<Boolean> existsByEmail(String email) {
         log.info("Checking if email exists: {}", email);
-        return repository.existsByEmail(email);
+        return repository.existsByEmail(email)
+                .doOnNext(exists -> log.debug("Email exists check result: {}", exists))
+                .doOnError(error -> log.error("Error checking email existence: {}", error.getMessage(), error))
+                .onErrorReturn(false);
     }
 
     @Override
@@ -35,6 +43,11 @@ public class UserDataRepositoryAdapter
         log.info("Finding user by email: {}", email);
         return repository.findByEmail(email)
                 .map(this::toEntity)
-                .doOnSuccess(user -> log.info("User found: {}", user));
+                .doOnSuccess(user -> log.info("User found: {}", user))
+                .doOnError(error -> log.error("Error finding user by email: {}", error.getMessage(), error))
+                .onErrorResume(error -> {
+                    log.warn("Failed to find user by email {}: {}", email, error.getMessage());
+                    return Mono.empty();
+                });
     }
 }
