@@ -4,7 +4,7 @@ import org.springframework.data.repository.query.ReactiveQueryByExampleExecutor;
 import org.springframework.data.repository.reactive.ReactiveCrudRepository;
 import reactor.core.publisher.Mono;
 
-public interface UserDataRepository extends ReactiveCrudRepository<UserData, Long>, ReactiveQueryByExampleExecutor<UserData> {
+public interface UserRowRepository extends ReactiveCrudRepository<UserRow, Long>, ReactiveQueryByExampleExecutor<UserRow> {
     Mono<Boolean> existsByEmail(String email);
-    Mono<UserData> findByEmail(String email);
+    Mono<UserRow> findByEmail(String email);
 }

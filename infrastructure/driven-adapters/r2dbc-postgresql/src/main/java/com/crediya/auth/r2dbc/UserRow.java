@@ -15,7 +15,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Builder(toBuilder = true)
 @Table("users")
-public class UserData {
+public class UserRow {
     @Id
     private Long id;
     private String name;

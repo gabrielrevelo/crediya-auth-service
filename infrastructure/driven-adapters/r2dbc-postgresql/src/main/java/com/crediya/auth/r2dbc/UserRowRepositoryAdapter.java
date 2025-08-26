@@ -10,10 +10,10 @@ import reactor.core.publisher.Mono;
 
 @Slf4j
 @Repository
-public class UserDataRepositoryAdapter
-        extends ReactiveAdapterOperations<User, UserData, Long, UserDataRepository>
+public class UserRowRepositoryAdapter
+        extends ReactiveAdapterOperations<User, UserRow, Long, UserRowRepository>
         implements UserRepository {
-    public UserDataRepositoryAdapter (UserDataRepository repository, ObjectMapper mapper) {
+    public UserRowRepositoryAdapter (UserRowRepository repository, ObjectMapper mapper) {
         super(repository, mapper, d -> mapper.mapBuilder(d,User.UserBuilder.class).build());
     }
 
