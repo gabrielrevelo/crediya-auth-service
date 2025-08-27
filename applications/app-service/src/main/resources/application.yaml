@@ -11,6 +11,13 @@ spring:
       path: "/h2"
   profiles:
     include: null
+    
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
 adapters:
   r2dbc:
     host: "turntable.proxy.rlwy.net"

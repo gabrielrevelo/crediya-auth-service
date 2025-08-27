@@ -1,14 +1,24 @@
 package com.crediya.auth.api.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 
 @Data
 @Builder
+@Schema(description = "Respuesta estándar")
 public class ApiResponse<T> {
+    
+    @Schema(description = "Éxito", example = "true")
     private boolean success;
+    
+    @Schema(description = "Mensaje", example = "Usuario registrado")
     private String message;
+    
+    @Schema(description = "Datos")
     private T data;
+    
+    @Schema(description = "Error", example = "Email ya existe")
     private String error;
 
     public static <T> ApiResponse<T> success(T data) {

@@ -45,22 +45,22 @@ public class User {
 
     private void validateRequired(String value, String field) {
         if (value == null || value.trim().isEmpty()) {
-            throw new ValidationException("El campo " + field + " es obligatorio", field);
+            throw new ValidationException("Field " + field + " is required", field);
         }
     }
 
     private void validateEmailFormat(String email) {
         if (!EMAIL_PATTERN.matcher(email).matches()) {
-            throw new ValidationException("El formato del email no es válido", "email");
+            throw new ValidationException("Invalid email format", "email");
         }
     }
 
     private void validateBaseSalary(Double salary) {
         if (salary == null) {
-            throw new ValidationException("El campo baseSalary es obligatorio", "baseSalary");
+            throw new ValidationException("Field baseSalary is required", "baseSalary");
         }
         if (salary < 0) {
-            throw new ValidationException("El campo baseSalary no puede ser negativo", "baseSalary");
+            throw new ValidationException("Field baseSalary cannot be negative", "baseSalary");
         }
     }
 }
